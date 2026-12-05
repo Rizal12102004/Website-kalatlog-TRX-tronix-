@@ -1695,43 +1695,39 @@
                     </div>
 
 
-{{-- =================================================
-     STATUS STOK
-================================================= --}}
-<div class="form-group">
-    <label
-        for="stock_status"
-        class="form-label"
-    >
-        Status Stok
-        <span class="required">*</span>
-    </label>
+                    {{-- =================================================
+                         BAHAN PRODUK
+                    ================================================== --}}
+                    <div class="form-group">
+                        <label for="bahan" class="form-label">
+                            Bahan
+                            <span class="required">*</span>
+                        </label>
 
-    <select
-        id="stock_status"
-        name="stock_status"
-        class="form-input"
-        required
-    >
-        <option
-            value="tersedia"
-            {{ old('stock_status', $product->stock_status) == 'tersedia' ? 'selected' : '' }}
-        >
-            Stok Tersedia
-        </option>
+                        <select
+                            id="bahan"
+                            name="bahan"
+                            class="form-input"
+                            required
+                        >
+                            <option value="" disabled {{ old('bahan', $product->bahan) ? '' : 'selected' }}>
+                                -- Pilih bahan --
+                            </option>
 
-        <option
-            value="habis"
-            {{ old('stock_status', $product->stock_status) == 'habis' ? 'selected' : '' }}
-        >
-            Stok Habis
-        </option>
-    </select>
+                            <option value="timah" {{ old('bahan', $product->bahan) == 'timah' ? 'selected' : '' }}>
+                                Timah
+                            </option>
 
-    <small class="helper-text">
-        Ubah status stok produk.
-    </small>
-</div>
+                            <option value="kuningan" {{ old('bahan', $product->bahan) == 'kuningan' ? 'selected' : '' }}>
+                                Kuningan
+                            </option>
+                        </select>
+
+                        <small class="helper-text">
+                            Pilih bahan pembuatan produk (timah atau kuningan).
+                        </small>
+                    </div>
+
 
                     {{-- =================================================
                          FOTO PRODUK

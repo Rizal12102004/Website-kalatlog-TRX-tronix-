@@ -15,6 +15,7 @@ protected $fillable = [
     'description',
     'image',
     'stock_status',
+    'bahan',
 ];
 
     public function orders()

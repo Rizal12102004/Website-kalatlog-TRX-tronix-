@@ -1395,6 +1395,35 @@
     outline-offset: -3px;
 }
 
+    
+/* ===== LABEL BAHAN ===== */
+
+.bahan-chip {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.bahan-chip.bahan-timah {
+    background: #eaf0f4;
+    color: #46606f;
+}
+
+.bahan-chip.bahan-kuningan {
+    background: #fdf3d7;
+    color: #8a5d00;
+}
+
+    
+/* ===== KARTU TANPA DESKRIPSI (deskripsi hanya di halaman detail) ===== */
+
+.product-card .product-name {
+    margin-bottom: 22px;
+}
+
     </style>
 
 </head>
@@ -1570,8 +1599,8 @@
                 <p class="catalog-description">
 
                     Jelajahi berbagai produk Tronix
-                    lengkap dengan informasi harga
-                    dan deskripsi produk.
+                    lengkap dengan informasi harga dan bahan.
+                    Klik produk untuk melihat detail dan deskripsinya.
 
                 </p>
 
@@ -1583,7 +1612,7 @@
             @php
                 $activeFilterCount =
                     (($minPrice !== null || $maxPrice !== null) ? 1 : 0) +
-                    ($stock !== null ? 1 : 0) +
+                    ($bahan !== null ? 1 : 0) +
                     ($sort !== 'terbaru' ? 1 : 0);
             @endphp
 
@@ -1683,16 +1712,16 @@
                         </div>
                     </div>
 
-                    {{-- STATUS STOK --}}
+                    {{-- BAHAN --}}
                     <div>
-                        <label class="filter-label" for="stock">Status stok</label>
-                        <select id="stock" name="stock" class="filter-select">
+                        <label class="filter-label" for="bahan">Bahan</label>
+                        <select id="bahan" name="bahan" class="filter-select">
                             <option value="">Semua</option>
-                            <option value="tersedia" {{ $stock === 'tersedia' ? 'selected' : '' }}>
-                                Stok Tersedia
+                            <option value="timah" {{ $bahan === 'timah' ? 'selected' : '' }}>
+                                Timah
                             </option>
-                            <option value="habis" {{ $stock === 'habis' ? 'selected' : '' }}>
-                                Stok Habis
+                            <option value="kuningan" {{ $bahan === 'kuningan' ? 'selected' : '' }}>
+                                Kuningan
                             </option>
                         </select>
                     </div>
@@ -1752,9 +1781,10 @@
                     <strong>Rp{{ number_format($maxPrice, 0, ',', '.') }}</strong>
                 @endif
 
-                @if($stock !== null)
-                    · stok <strong>{{ $stock }}</strong>
+                @if($bahan !== null)
+                    · bahan <strong>{{ ucfirst($bahan) }}</strong>
                 @endif
+
             </div>
         @endif
 
@@ -1855,17 +1885,6 @@
 
 
 
-                        <p class="product-description">
-
-                            {{ \Illuminate\Support\Str::limit(
-                                $product->description,
-                                100
-                            ) }}
-
-                        </p>
-
-
-
                         {{-- PRODUCT BOTTOM --}}
 
                         <div class="product-bottom">
@@ -1885,21 +1904,14 @@
                                         '.'
                                     ) }}
 
-                                    @if($product->stock_status === 'tersedia')
-
-                                        <div class="stock-status stock-available">
-                                            ● Stok Tersedia
-                                        </div>
-
-                                    @else
-
-                                        <div class="stock-status stock-empty">
-                                            ● Stok Habis
-                                        </div>
-
-                                    @endif
-
                                 </div>
+
+                                @if($product->bahan)
+                                    <div class="bahan-chip bahan-{{ $product->bahan }}">
+                                        Bahan: {{ ucfirst($product->bahan) }}
+                                    </div>
+                                @endif
+
 
                             </div>
 

@@ -1594,63 +1594,51 @@
 
                 </div>
 
-{{-- =================================================
-     STATUS STOK
-================================================= --}}
-<div class="form-group">
-    <label
-        for="stock_status"
-        class="form-label"
-    >
-        <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-        >
-            <path
-                d="M4 7.5L12 3L20 7.5V16.5L12 21L4 16.5V7.5Z"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linejoin="round"
-            />
-            <path
-                d="M4 7.5L12 12L20 7.5L20 16.5"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linejoin="round"
-            />
-            <path
-                d="M12 12V21"
-                stroke="currentColor"
-                stroke-width="1.8"
-            />
-        </svg>
+                {{-- =================================================
+                     BAHAN PRODUK
+                ================================================== --}}
+                <div class="form-group">
+                    <label for="bahan" class="form-label">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path d="M4 7.5L12 3L20 7.5V16.5L12 21L4 16.5V7.5Z"
+                                  stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M4 7.5L12 12L20 7.5L20 16.5"
+                                  stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M12 12V21" stroke="currentColor" stroke-width="1.8"/>
+                        </svg>
 
-        Status Stok
-        <span class="required">*</span>
-    </label>
+                        Bahan
+                        <span class="required">*</span>
+                    </label>
 
-    <select
-        id="stock_status"
-        name="stock_status"
-        class="form-input"
-        required
-    >
-        <option value="tersedia"
-            {{ old('stock_status', 'tersedia') == 'tersedia' ? 'selected' : '' }}>
-            Stok Tersedia
-        </option>
+                    <select
+                        id="bahan"
+                        name="bahan"
+                        class="form-input"
+                        required
+                    >
+                        <option value="" disabled {{ old('bahan') ? '' : 'selected' }}>
+                            -- Pilih bahan --
+                        </option>
 
-        <option value="habis"
-            {{ old('stock_status') == 'habis' ? 'selected' : '' }}>
-            Stok Habis
-        </option>
-    </select>
+                        <option value="timah" {{ old('bahan') == 'timah' ? 'selected' : '' }}>
+                            Timah
+                        </option>
 
-    <small class="helper-text">
-        Pilih status stok produk yang akan ditampilkan pada katalog pelanggan.
-    </small>
-</div>
+                        <option value="kuningan" {{ old('bahan') == 'kuningan' ? 'selected' : '' }}>
+                            Kuningan
+                        </option>
+                    </select>
+
+                    <small class="helper-text">
+                        Pilih bahan pembuatan produk (timah atau kuningan).
+                    </small>
+                </div>
+
 
                 {{-- =================================================
                      FOTO PRODUK

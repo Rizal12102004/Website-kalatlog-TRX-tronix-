@@ -695,6 +695,39 @@
             height: 53px;
         }
     }
+
+    /* =========================================================
+       BAHAN
+    ========================================================= */
+
+    .bahan-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 16px;
+        border-radius: 22px;
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .bahan-badge.bahan-timah {
+        background: #eaf0f4;
+        border: 1px solid #cddbe3;
+        color: #46606f;
+    }
+
+    .bahan-badge.bahan-kuningan {
+        background: #fdf3d7;
+        border: 1px solid #f0dca0;
+        color: #8a5d00;
+    }
+
+    .bahan-kosong {
+        color: #9bb0b7;
+        font-weight: 700;
+    }
+
 </style>
 
 
@@ -929,7 +962,7 @@
                 </h1>
 
                 <p class="page-description">
-                    Kelola informasi, harga, foto, deskripsi, dan status stok.
+                    Kelola informasi, harga, foto, bahan, dan deskripsi.
                 </p>
 
             </div>
@@ -1046,9 +1079,9 @@
                         DESKRIPSI
                     </th>
 
-                    <th>
-                        STOK
-                    </th>
+                        <th>
+                            BAHAN
+                        </th>
 
                     <th>
                         AKSI
@@ -1178,22 +1211,16 @@
                         </td>
 
 
-                        {{-- STATUS STOK --}}
+                        {{-- BAHAN --}}
 
                         <td>
 
-                            @if($product->stock_status === 'tersedia')
-
-                                <span class="stock-badge stock-available">
-                                    Stok Tersedia
+                            @if($product->bahan)
+                                <span class="bahan-badge bahan-{{ $product->bahan }}">
+                                    {{ ucfirst($product->bahan) }}
                                 </span>
-
                             @else
-
-                                <span class="stock-badge stock-empty">
-                                    Stok Habis
-                                </span>
-
+                                <span class="bahan-kosong">-</span>
                             @endif
 
                         </td>

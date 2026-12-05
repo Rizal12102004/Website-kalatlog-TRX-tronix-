@@ -53,15 +53,15 @@ class ProductController extends Controller
             $query->where('price', '<=', $maxPrice);
         }
 
-        // ---------- STATUS STOK ----------
-        $stock = $request->query('stock');
+        // ---------- BAHAN ----------
+        $bahan = $request->query('bahan');
 
-        if (! in_array($stock, ['tersedia', 'habis'], true)) {
-            $stock = null;
+        if (! in_array($bahan, ['timah', 'kuningan'], true)) {
+            $bahan = null;
         }
 
-        if ($stock !== null) {
-            $query->where('stock_status', $stock);
+        if ($bahan !== null) {
+            $query->where('bahan', $bahan);
         }
 
         // ---------- URUTAN ----------
@@ -90,14 +90,14 @@ class ProductController extends Controller
             $keyword !== '' ||
             $minPrice !== null ||
             $maxPrice !== null ||
-            $stock !== null;
+            $bahan !== null;
 
         return view('products.index', compact(
             'products',
             'keyword',
             'minPrice',
             'maxPrice',
-            'stock',
+            'bahan',
             'sort',
             'isFiltered'
         ));
@@ -203,11 +203,11 @@ class ProductController extends Controller
                 'max:204800'
             ],
 
-            // STATUS STOK
-            'stock_status' => [
+            'bahan' => [
                 'required',
-                'in:tersedia,habis'
+                'in:timah,kuningan'
             ],
+
 
         ]);
 
@@ -297,11 +297,11 @@ class ProductController extends Controller
                 'max:512000'
             ],
 
-            // STATUS STOK
-            'stock_status' => [
+            'bahan' => [
                 'required',
-                'in:tersedia,habis'
+                'in:timah,kuningan'
             ],
+
 
         ]);
 

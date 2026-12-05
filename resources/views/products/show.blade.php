@@ -1303,6 +1303,27 @@
     }
 }
 
+    
+/* ===== BAHAN (DETAIL) ===== */
+
+.detail-bahan {
+    align-self: flex-start;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.detail-bahan.bahan-timah {
+    background: #eaf0f4;
+    color: #46606f;
+}
+
+.detail-bahan.bahan-kuningan {
+    background: #fdf3d7;
+    color: #8a5d00;
+}
+
     </style>
 </head>
 <body>
@@ -1456,13 +1477,9 @@
                         Rp{{ number_format($product->price, 0, ',', '.') }}
                     </div>
 
-                    @if($product->stock_status === 'tersedia')
-                        <div class="detail-stock stock-available">
-                            ● Stok Tersedia
-                        </div>
-                    @else
-                        <div class="detail-stock stock-empty">
-                            ● Stok Habis
+                    @if($product->bahan)
+                        <div class="detail-bahan bahan-{{ $product->bahan }}">
+                            Bahan: {{ ucfirst($product->bahan) }}
                         </div>
                     @endif
 
